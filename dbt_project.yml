@@ -1,18 +1,18 @@
 config-version: 2
 name: 'sage_intacct'
-version: '1.5.0'
+version: '1.6.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
   sage_intacct:
     +materialized: table
     +schema: sage_intacct
     intermediate:
-      +materialized: view
+      +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
     staging:
       +schema: sage_intacct_staging
       +materialized: table
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 vars:
   sage_account_pass_through_columns: []
   sage_gl_pass_through_columns: []
