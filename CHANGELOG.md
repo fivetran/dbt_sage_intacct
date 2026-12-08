@@ -1,3 +1,15 @@
+# dbt_sage_intacct v1.5.1
+
+## Schema/Data Change
+**1 total change • 0 possible breaking changes**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| int_sage_intacct__account_classifications<br>sage_intacct__general_ledger<br>sage_intacct__general_ledger_by_period<br>sage_intacct__profit_and_loss<br>sage_intacct__balance_sheet | Changed field/model | The `Liability` fallback in `classification` matches any account whose category is outside the default equity categories, regardless of `normal_balance` or `account_type`. | The `Liability` fallback in `classification` matches only credit balance sheet accounts. | Credit income statement accounts not mapped by a `sage_intacct_category_*` variable now correctly classify as `Revenue` instead of `Liability`. Accounts that match no classification rule, such as accounts with a NULL `normal_balance` or `account_type`, now have a NULL `classification` instead of `Liability`. Account amounts do not change. |
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #48](https://github.com/fivetran/dbt_sage_intacct/pull/48)) — Bishop Kammeraad: Reported and fixed the `Liability` classification bug.
+
 # dbt_sage_intacct v1.5.0
 
 [PR #51](https://github.com/fivetran/dbt_sage_intacct/pull/51) includes the following updates:
