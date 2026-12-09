@@ -1,9 +1,10 @@
 # dbt_sage_intacct v1.5.1
 
 ## Bug Fix
-- Fixes the `Liability` fallback in the `classification` logic of `int_sage_intacct__account_classifications`, which flows to `sage_intacct__general_ledger`, `sage_intacct__general_ledger_by_period`, `sage_intacct__profit_and_loss`, and `sage_intacct__balance_sheet`.
-  - Previously, the fallback matched any account whose category was outside the default equity categories, regardless of `normal_balance` or `account_type`. It now matches only credit balance sheet accounts.
+- Fixes the fallback rules in the `classification` logic of `int_sage_intacct__account_classifications`, which flows to `sage_intacct__general_ledger`, `sage_intacct__general_ledger_by_period`, `sage_intacct__profit_and_loss`, and `sage_intacct__balance_sheet`.
+  - Previously, the `Liability` fallback matched any account whose category was outside the default equity categories, regardless of `normal_balance` or `account_type`. It now matches only credit balance sheet accounts.
   - Credit income statement accounts not mapped by a `sage_intacct_category_*` variable now correctly classify as `Revenue` instead of `Liability`.
+  - Accounts with a NULL `category` now classify by `normal_balance` and `account_type` instead of having a NULL `classification`. This includes every account when your `gl_account` source table has no `category` column.
   - Accounts that match no classification rule, such as accounts with a NULL `normal_balance` or `account_type`, now have a NULL `classification` instead of `Liability`.
   - Account amounts do not change.
 
